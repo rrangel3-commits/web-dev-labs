@@ -1,4 +1,4 @@
-/* Robert Rangel — Lab 6 */
+/* Robert Rangel — Lab 7 */
 * {
   box-sizing: border-box;
 }
@@ -120,4 +120,17 @@ input, textarea, select {
   h1 {
     font-size: 1.5rem;
   }
+}
+
+body.dark {
+  background-color: #111827;
+  color: #f1f5f9;
+}
+
+body.dark thead {
+  color: #333333;
+}
+
+body.dark main a {
+  color: #93c5fd;
 }

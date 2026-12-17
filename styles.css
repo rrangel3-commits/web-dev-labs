@@ -1,5 +1,4 @@
-/* Robert Rangel - Lab 5 */
-
+/* Robert Rangel — Lab 6 */
 * {
   box-sizing: border-box;
 }
@@ -18,9 +17,14 @@ h1 {
 
 img {
   width: 240px;
+  max-width: 100%;
+  height: auto;
 }
 
 header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
   padding: 24px;
   background-color: #245b87;
   color: white;
@@ -35,22 +39,29 @@ header h1 {
   display: flex;
   gap: 8px;
   justify-content: center;
-  background-color: #183d5c;
+  background-color: #193d5a;
 }
 
 #main-nav a {
   color: white;
   text-decoration: none;
   padding: 12px;
+  transition: background-color 0.2s ease;
+}
+
+a:hover {
+  color: #245b87;
 }
 
 #main-nav a:hover {
-  background-color: #4682b4;
+  background-color: #3979a8;
+  color: white;
 }
 
 table {
   border-collapse: collapse;
   width: 100%;
+  margin-top: 16px;
 }
 
 th, td {
@@ -59,7 +70,7 @@ th, td {
 }
 
 thead {
-  background-color: #dce8f2;
+  background-color: #dceaf5;
 }
 
 input, textarea, select {
@@ -68,4 +79,45 @@ input, textarea, select {
   max-width: 400px;
   padding: 8px;
   margin-bottom: 12px;
+}
+
+.image-wrap {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+}
+
+.badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background-color: #dc2626;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+  z-index: 5;
+}
+
+@media (max-width: 900px) {
+  body {
+    padding: 0 16px;
+  }
+
+  table {
+    width: 100%;
+  }
+
+  input, textarea, select {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  #main-nav {
+    flex-direction: column;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
 }

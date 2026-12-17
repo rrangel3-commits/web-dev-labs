@@ -1,3 +1,9 @@
+/* Robert Rangel - Lab 5 */
+
+* {
+  box-sizing: border-box;
+}
+
 body {
   font-family: Verdana, sans-serif;
   color: #333333;
@@ -12,4 +18,54 @@ h1 {
 
 img {
   width: 240px;
+}
+
+header {
+  padding: 24px;
+  background-color: #245b87;
+  color: white;
+  margin-bottom: 16px;
+}
+
+header h1 {
+  color: white;
+}
+
+#main-nav {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  background-color: #183d5c;
+}
+
+#main-nav a {
+  color: white;
+  text-decoration: none;
+  padding: 12px;
+}
+
+#main-nav a:hover {
+  background-color: #4682b4;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th, td {
+  padding: 10px;
+  border: 1px solid #ccc;
+}
+
+thead {
+  background-color: #dce8f2;
+}
+
+input, textarea, select {
+  display: block;
+  width: 100%;
+  max-width: 400px;
+  padding: 8px;
+  margin-bottom: 12px;
 }

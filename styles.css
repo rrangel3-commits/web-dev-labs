@@ -1,23 +1,15 @@
 body {
-  font-family: Arial, sans-serif;
-  color: #222;
+  font-family: Verdana, sans-serif;
+  color: #333333;
+  background-color: #f2f5f8;
   max-width: 700px;
   margin: 40px auto;
 }
 
 h1 {
-  color: #0f9488;
-}
-h2 {
-  color: #444;
-  border-bottom: 2px solid #0f9488;
-}
-
-a {
-  color: #0f9488;
+  color: #245b87;
 }
 
 img {
-  max-width: 100%;
-  height: auto;
+  width: 240px;
 }

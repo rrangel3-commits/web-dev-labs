@@ -1,4 +1,4 @@
-<!--Robert Rangel — Lab 3-->
+<!--Robert Rangel — Lab 4-->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,15 +7,67 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <h1>Hello, Web!</h1>
-  <p>This is my first HTML page for this course.</p>
-  <h2>About This Page</h2>
-<ul>
-  <li>Learn how to structure web pages with HTML</li>
-  <li>Understand CSS styling and layout</li>
-  <li>Use Git and GitHub for version control</li>
-</ul>
-<a href="https://developer.mozilla.org">MDN Web Docs — a great HTML/CSS reference</a>
-<img src="photo.jpg" alt="A sample image on my first web page">
+  <header>
+    <h1>Hello, Web!</h1>
+    <p>A student project for Web Development I</p>
+  </header>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">About</a>
+    <a href="#">Contact</a>
+  </nav>
+  <main>
+    <p>This is my first HTML page for this course.</p>
+    <h2>About This Page</h2>
+    <ul>
+      <li>HTML</li>
+      <li>CSS</li>
+      <li>JavaScript</li>
+    </ul>
+    <p><a href="https://www.w3schools.com/">W3Schools web development tutorials</a></p>
+    <img src="computer.png" alt="A computer monitor showing a webpage">
+    <table>
+      <caption>My Course Schedule</caption>
+      <thead>
+        <tr>
+          <th>Week</th>
+          <th>Topic</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>3</td>
+          <td>HTML, CSS, and Git</td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>Advanced HTML</td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>CSS Layout</td>
+        </tr>
+      </tbody>
+    </table>
+    <h2>Contact Form</h2>
+    <form>
+      <p><label for="name">Name</label>
+      <input type="text" id="name" name="name" required></p>
+      <p><label for="email">Email</label>
+      <input type="email" id="email" name="email" required></p>
+      <p><label for="msg">Message</label>
+      <textarea id="msg" name="msg"></textarea></p>
+      <p><label for="referral">How did you find this page?</label>
+      <select id="referral" name="referral">
+        <option value="search">Search engine</option>
+        <option value="social">Social media</option>
+        <option value="friend">A friend</option>
+      </select></p>
+      <button type="submit">Send</button>
+    </form>
+  </main>
+  <footer>
+    <p>&copy; 2026 Robert Rangel</p>
+  </footer>
 </body>
 </html>

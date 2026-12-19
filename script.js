@@ -1,19 +1,32 @@
-
-// Robert Rangel - Lab 9
+// Robert Rangel - Lab 10
 const name = "Robert";
-let labsCompleted = 8;
+let labsCompleted = 9;
 let isEnrolled = false;
 labsCompleted = labsCompleted + 1;
 console.log(`${name} has completed ${labsCompleted} labs.`);
+
+let storageAvailable = false;
+try {
+  storageAvailable = typeof localStorage !== "undefined";
+  if (storageAvailable && localStorage.getItem("theme") === "dark") {
+    document.body.classList.add("dark");
+  }
+} catch (error) {
+  storageAvailable = false;
+  console.warn("Storage is unavailable.");
+}
 
 const likeBtn = document.querySelector("#like-btn");
 const likeCount = document.querySelector("#like-count");
 const likeMessage = document.querySelector("#like-message");
 
 const LikeCounter = {
-  likes: 0,
+  likes: storageAvailable ? Number(localStorage.getItem("likes")) || 0 : 0,
   increment() {
     this.likes = this.likes + 1;
+    if (storageAvailable) {
+      localStorage.setItem("likes", this.likes);
+    }
     this.render();
   },
   render() {
@@ -38,6 +51,7 @@ function updateLikeDisplay(count) {
 
 if (likeBtn && likeCount && likeMessage) {
   likeBtn.addEventListener("click", incrementLikes);
+  LikeCounter.render();
 } else {
   console.warn("like-btn or like display not found on this page");
 }
@@ -58,6 +72,10 @@ const themeBtn = document.querySelector("#theme-btn");
 if (themeBtn) {
   themeBtn.addEventListener("click", function() {
     document.body.classList.toggle("dark");
+    const isDark = document.body.classList.contains("dark");
+    if (storageAvailable) {
+      localStorage.setItem("theme", isDark ? "dark" : "light");
+    }
   });
 } else {
   console.warn("theme-btn not found on this page");
@@ -100,4 +118,24 @@ if (factBtn && factDisplay) {
   factBtn.addEventListener("click", loadFact);
 } else {
   console.warn("Fact button or display not found on this page");
+}
+
+const locationBtn = document.querySelector("#location-btn");
+const locationDisplay = document.querySelector("#location-display");
+
+if (locationBtn && locationDisplay) {
+  locationBtn.addEventListener("click", function() {
+    if (!("geolocation" in navigator)) {
+      locationDisplay.textContent = "Geolocation isn't supported.";
+      return;
+    }
+    navigator.geolocation.getCurrentPosition(function(position) {
+      const lat = position.coords.latitude.toFixed(2);
+      const lon = position.coords.longitude.toFixed(2);
+      locationDisplay.textContent = `You're near ${lat}, ${lon}`;
+    }, function(error) {
+      locationDisplay.textContent = "Location access was denied.";
+      console.warn(error);
+    });
+  });
 }

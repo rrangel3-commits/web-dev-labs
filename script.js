@@ -1,6 +1,7 @@
-// Robert Rangel - Lab 8
+
+// Robert Rangel - Lab 9
 const name = "Robert";
-let labsCompleted = 7;
+let labsCompleted = 8;
 let isEnrolled = false;
 labsCompleted = labsCompleted + 1;
 console.log(`${name} has completed ${labsCompleted} labs.`);
@@ -60,4 +61,43 @@ if (themeBtn) {
   });
 } else {
   console.warn("theme-btn not found on this page");
+}
+
+function getGreetingAfterDelay() {
+  return new Promise(function(resolve) {
+    setTimeout(function() {
+      resolve("Hello from the future!");
+    }, 800);
+  });
+}
+
+async function showGreeting() {
+  const message = await getGreetingAfterDelay();
+  console.log(message);
+}
+
+showGreeting();
+
+const factBtn = document.querySelector("#fact-btn");
+const factDisplay = document.querySelector("#fact-display");
+
+async function loadFact() {
+  factDisplay.textContent = "Loading...";
+  try {
+    const response = await fetch("https://catfact.ninja/fact");
+    if (!response.ok) {
+      throw new Error("Server responded with an error");
+    }
+    const data = await response.json();
+    factDisplay.textContent = data.fact;
+  } catch (error) {
+    factDisplay.textContent = "Couldn't load a fact right now. Try again.";
+    console.error(error);
+  }
+}
+
+if (factBtn && factDisplay) {
+  factBtn.addEventListener("click", loadFact);
+} else {
+  console.warn("Fact button or display not found on this page");
 }

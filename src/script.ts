@@ -1,14 +1,19 @@
-// Robert Rangel - Lab 11
+// Robert Rangel - Lab 12
 const studentName = "Robert";
-let labsCompleted = 10;
+let labsCompleted = 11;
 let isEnrolled = false;
 labsCompleted = labsCompleted + 1;
 console.log(`${studentName} has completed ${labsCompleted} labs.`);
 
+type Theme = "light" | "dark";
+
+function getStoredTheme(): Theme {
+  return localStorage.getItem("theme") === "dark" ? "dark" : "light";
+}
 let storageAvailable = false;
 try {
   storageAvailable = typeof localStorage !== "undefined";
-  if (storageAvailable && localStorage.getItem("theme") === "dark") {
+  if (storageAvailable && getStoredTheme() === "dark") {
     document.body.classList.add("dark");
   }
 } catch (error) {
@@ -16,9 +21,9 @@ try {
   console.warn("Storage is unavailable.");
 }
 
-const likeBtn = document.querySelector("#like-btn");
-const likeCount = document.querySelector("#like-count");
-const likeMessage = document.querySelector("#like-message");
+const likeBtn = document.querySelector<HTMLButtonElement>("#like-btn");
+const likeCount = document.querySelector<HTMLParagraphElement>("#like-count");
+const likeMessage = document.querySelector<HTMLParagraphElement>("#like-message");
 
 const LikeCounter = {
   likes: storageAvailable ? Number(localStorage.getItem("likes")) || 0 : 0,
@@ -38,9 +43,19 @@ function incrementLikes(): void {
   LikeCounter.increment();
 }
 
+function formatLikes(value: number | string): string {
+  if (typeof value === "string") {
+    return `${parseInt(value, 10)} likes`;
+  }
+  return `${value} likes`;
+}
+
+console.log(formatLikes(7));
+console.log(formatLikes("7"));
+
 function updateLikeDisplay(count: number): void {
   if (!likeCount || !likeMessage) return;
-  likeCount.textContent = `${count} likes`;
+  likeCount.textContent = formatLikes(count);
   if (count >= 10) {
     likeMessage.textContent = "Wow, thanks for all the likes!";
   } else if (count >= 5) {
@@ -58,7 +73,7 @@ if (likeBtn && likeCount && likeMessage) {
 }
 
 const goals: string[] = ["HTML", "CSS", "JavaScript", "Git"];
-const goalsList = document.querySelector("#goals-list");
+const goalsList = document.querySelector<HTMLUListElement>("#goals-list");
 if (goalsList) {
   goals.forEach(function(goal: string) {
     const item = document.createElement("li");
@@ -69,7 +84,7 @@ if (goalsList) {
   console.warn("goals-list not found on this page");
 }
 
-const themeBtn = document.querySelector("#theme-btn");
+const themeBtn = document.querySelector<HTMLButtonElement>("#theme-btn");
 if (themeBtn) {
   themeBtn.addEventListener("click", function() {
     document.body.classList.toggle("dark");
@@ -97,8 +112,8 @@ async function showGreeting(): Promise<void> {
 
 showGreeting();
 
-const factBtn = document.querySelector("#fact-btn");
-const factDisplay = document.querySelector("#fact-display");
+const factBtn = document.querySelector<HTMLButtonElement>("#fact-btn");
+const factDisplay = document.querySelector<HTMLParagraphElement>("#fact-display");
 
 interface CatFact {
   fact: string;
@@ -127,8 +142,14 @@ if (factBtn && factDisplay) {
   console.warn("Fact button or display not found on this page");
 }
 
-const locationBtn = document.querySelector("#location-btn");
-const locationDisplay = document.querySelector("#location-display");
+interface UserLocation {
+  latitude: number;
+  longitude: number;
+  accuracy?: number;
+}
+
+const locationBtn = document.querySelector<HTMLButtonElement>("#location-btn");
+const locationDisplay = document.querySelector<HTMLParagraphElement>("#location-display");
 
 if (locationBtn && locationDisplay) {
   locationBtn.addEventListener("click", function() {
@@ -137,9 +158,12 @@ if (locationBtn && locationDisplay) {
       return;
     }
     navigator.geolocation.getCurrentPosition(function(position) {
-      const lat = position.coords.latitude.toFixed(2);
-      const lon = position.coords.longitude.toFixed(2);
-      locationDisplay.textContent = `You're near ${lat}, ${lon}`;
+      const here: UserLocation = {
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude,
+        accuracy: position.coords.accuracy
+      };
+      locationDisplay.textContent = `You're near ${here.latitude.toFixed(2)}, ${here.longitude.toFixed(2)}`;
     }, function(error) {
       locationDisplay.textContent = "Location access was denied.";
       console.warn(error);

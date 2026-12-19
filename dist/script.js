@@ -1,14 +1,17 @@
 "use strict";
-// Robert Rangel - Lab 11
+// Robert Rangel - Lab 12
 const studentName = "Robert";
-let labsCompleted = 10;
+let labsCompleted = 11;
 let isEnrolled = false;
 labsCompleted = labsCompleted + 1;
 console.log(`${studentName} has completed ${labsCompleted} labs.`);
+function getStoredTheme() {
+    return localStorage.getItem("theme") === "dark" ? "dark" : "light";
+}
 let storageAvailable = false;
 try {
     storageAvailable = typeof localStorage !== "undefined";
-    if (storageAvailable && localStorage.getItem("theme") === "dark") {
+    if (storageAvailable && getStoredTheme() === "dark") {
         document.body.classList.add("dark");
     }
 }
@@ -35,10 +38,18 @@ const LikeCounter = {
 function incrementLikes() {
     LikeCounter.increment();
 }
+function formatLikes(value) {
+    if (typeof value === "string") {
+        return `${parseInt(value, 10)} likes`;
+    }
+    return `${value} likes`;
+}
+console.log(formatLikes(7));
+console.log(formatLikes("7"));
 function updateLikeDisplay(count) {
     if (!likeCount || !likeMessage)
         return;
-    likeCount.textContent = `${count} likes`;
+    likeCount.textContent = formatLikes(count);
     if (count >= 10) {
         likeMessage.textContent = "Wow, thanks for all the likes!";
     }
@@ -127,9 +138,12 @@ if (locationBtn && locationDisplay) {
             return;
         }
         navigator.geolocation.getCurrentPosition(function (position) {
-            const lat = position.coords.latitude.toFixed(2);
-            const lon = position.coords.longitude.toFixed(2);
-            locationDisplay.textContent = `You're near ${lat}, ${lon}`;
+            const here = {
+                latitude: position.coords.latitude,
+                longitude: position.coords.longitude,
+                accuracy: position.coords.accuracy
+            };
+            locationDisplay.textContent = `You're near ${here.latitude.toFixed(2)}, ${here.longitude.toFixed(2)}`;
         }, function (error) {
             locationDisplay.textContent = "Location access was denied.";
             console.warn(error);
